@@ -23,9 +23,9 @@ const company = {
 // Các câu nói về danh mục thương hiệu. Sửa ở đây, mọi trang liên quan tự đổi theo.
 const texts = {
   brandLine: 'BioTechUSA, LunaVita và nhiều thương hiệu khác',
-  heroLead: 'Vilavi đưa BioTechUSA, LunaVita và nhiều thương hiệu khác đến cửa hàng, nhà thuốc và phòng tập bằng con đường rõ ràng từ hãng đến kệ.',
+  heroLead: 'Vilavi đưa các thương hiệu quốc tế như BioTechUSA, LunaVita và nhiều nhãn hàng uy tín khác đến tận cửa hàng, nhà thuốc và phòng tập thông qua lộ trình phân phối minh bạch từ nhà sản xuất đến kệ hàng.',
   brandTitle: 'Thương hiệu phân phối',
-  brandLead: 'Danh mục thương hiệu chính hãng, chính ngạch đang tiếp tục được mở rộng.'
+  brandLead: '' // để trống = không hiện câu mô tả
 };
 
 const MIX = (g, ml) => `Pha ${g} g với ${ml} ml nước trong bình lắc.`;

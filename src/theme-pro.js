@@ -25,11 +25,11 @@ ${h.section(h.head('Đường đi của một hộp hàng chính ngạch', 'Ch�
     <ol>${D.journey.map(([t], i) => `<li><button type="button" data-step="${i}" aria-pressed="${!i}"><i></i><b>${t}</b></button></li>`).join('')}</ol>
     <div class="route-detail" aria-live="polite">${D.journey.map(([t, d], i) => `<div data-panel="${i}"${i ? ' hidden' : ''}><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
   </div>`, 'journey')}
-${h.section(h.head('Vì sao chọn Vilavi', 'Bốn điều đối tác cần để bán hàng lâu dài.') + h.featureList(D.reasons), 'alt')}
+${h.section(h.head('Vì sao chọn Vilavi', '') + h.featureList(D.reasons), 'alt')}
 ${h.section(h.head(D.texts.brandTitle, D.texts.brandLead) + h.brandPanels())}
-${h.section(h.head('Sản phẩm nổi bật', 'Những dòng dẫn đầu của danh mục.', 'noi-bat') + h.featured() + '<p class="after"><a class="btn line" href="san-pham.html#danh-muc">Xem toàn bộ sản phẩm</a></p>', 'alt')}
-${h.section(h.head('Đối tác tiêu biểu', 'Logo đối tác được công bố khi có sự đồng ý.') + h.partners())}
-${h.section(h.head('Cam kết và chứng nhận', 'Hồ sơ được đăng tải để đối tác kiểm tra.') + h.certs(), 'alt')}
+${h.section(h.head('Sản phẩm nổi bật', '', 'noi-bat') + h.featured() + '<p class="after"><a class="btn line" href="san-pham.html#danh-muc">Xem toàn bộ sản phẩm</a></p>', 'alt')}
+${h.section(h.head('Đối tác tiêu biểu', '') + h.partners())}
+${h.section(h.head('Cam kết và chứng nhận', '') + h.certs(), 'alt')}
 ${h.coop()}`;
   }
 };

@@ -30,7 +30,7 @@ ${h.section(h.head('Sản phẩm chủ lực cho đợt mở bán', 'Dễ thử,
 ${h.section(h.head('Vì sao chọn Vilavi', 'Bán vui, nhưng giấy tờ phải nghiêm túc.') + h.featureList(D.reasons), 'ink')}
 ${h.section(h.head('Hàng đi từ hãng đến kệ của bạn', 'Sáu chặng, chặng nào cũng rõ.') + h.stepList(D.journey))}
 ${h.section(h.head('Đối tác tiêu biểu', 'Chỗ này dành cho cửa hàng của bạn.') + h.partners(), 'alt')}
-${h.section(h.head('Cam kết và chứng nhận', 'Hồ sơ được đăng tải để đối tác kiểm tra.') + h.certs())}
+${h.section(h.head('Cam kết và chứng nhận', '') + h.certs())}
 ${h.coop()}`;
   }
 };
