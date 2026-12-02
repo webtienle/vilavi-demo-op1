@@ -20,6 +20,14 @@ const company = {
   formEndpoint: ''
 };
 
+// Các câu nói về danh mục thương hiệu. Sửa ở đây, mọi trang liên quan tự đổi theo.
+const texts = {
+  brandLine: 'BioTechUSA, LunaVita và nhiều thương hiệu khác',
+  heroLead: 'Vilavi đưa BioTechUSA, LunaVita và nhiều thương hiệu khác đến cửa hàng, nhà thuốc và phòng tập bằng con đường rõ ràng từ hãng đến kệ.',
+  brandTitle: 'Thương hiệu phân phối',
+  brandLead: 'Danh mục thương hiệu chính hãng, chính ngạch đang tiếp tục được mở rộng.'
+};
+
 const MIX = (g, ml) => `Pha ${g} g với ${ml} ml nước trong bình lắc.`;
 const FACILITY = 'Sản xuất tại cơ sở có xử lý trứng, đậu phộng, các loại hạt, cần tây, cá, giáp xác và sulfur dioxide.';
 const v = (flavor, size, img, color, facts, warn) => ({ flavor, size, img, color, facts, warn });
@@ -158,4 +166,4 @@ const process_ = [
 
 const partnerTypes = ['Cửa hàng thực phẩm bổ sung', 'Chuỗi bán lẻ / nhà thuốc', 'Phòng gym / studio', 'PT / huấn luyện viên', 'Khác'];
 
-module.exports = { company, products, brands, journey, reasons, benefits, policies, process: process_, partnerTypes };
+module.exports = { company, texts, products, brands, journey, reasons, benefits, policies, process: process_, partnerTypes };

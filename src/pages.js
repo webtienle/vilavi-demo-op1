@@ -44,12 +44,18 @@ const form = (id, fields, button) => `<form class="form" data-form="${id}">${fie
 const coop = () => section(`<div class="split"><div>${head('Hợp tác kinh doanh', 'Để lại thông tin, đội ngũ Vilavi sẽ liên hệ tư vấn chính sách phù hợp với mô hình của bạn.')}</div>${form('hop-tac',
   input('Họ và tên', 'ten') + input('Số điện thoại', 'dienthoai', 'tel') + input('Tên cửa hàng / đơn vị', 'donvi', 'text', false) + select('Loại hình', 'loaihinh', D.partnerTypes) + area('Nhu cầu của bạn', 'nhucau'), 'Gửi yêu cầu hợp tác')}</div>`, 'coop', 'hop-tac');
 
+// Hình minh họa theo thương hiệu. Thương hiệu mới thêm trong data.js chưa có hình thì để trống.
+const brandArt = id => {
+  if (id === 'lunavita') return `<img class="art photo" src="${A}/lunavita/drink.jpg" alt="Ba chai LunaVita Collagen Drink" loading="lazy">`;
+  if (id === 'biotechusa') return `<div class="art trio"><img src="${A}/products/pure-chocolate-2000.png" alt="" loading="lazy"><img src="${A}/products/iso-cookies-1816.png" alt="Sản phẩm BioTechUSA" loading="lazy"><img src="${A}/products/clear-mango-400.png" alt="" loading="lazy"></div>`;
+  return '';
+};
+
 const brandPanels = () => `<div class="brands">${D.brands.map(b => `
   <a class="brandpanel ${b.id}" href="san-pham.html?hang=${b.id}">
     <div class="brandtext">${b.id === 'lunavita' ? `<img class="wordmark" src="${A}/brand/lunavita-white.png" alt="LunaVita">` : `<h3 class="wordtext">${b.name}</h3>`}
     <p>${b.text}</p><span class="link">Xem sản phẩm ${b.name}</span></div>
-    ${b.id === 'lunavita' ? `<img class="art photo" src="${A}/lunavita/drink.jpg" alt="Ba chai LunaVita Collagen Drink" loading="lazy">`
-      : `<div class="art trio"><img src="${A}/products/pure-chocolate-2000.png" alt="" loading="lazy"><img src="${A}/products/iso-cookies-1816.png" alt="Sản phẩm BioTechUSA" loading="lazy"><img src="${A}/products/clear-mango-400.png" alt="" loading="lazy"></div>`}
+    ${brandArt(b.id)}
   </a>`).join('')}</div>`;
 
 const video = () => `
@@ -67,7 +73,7 @@ const homeCommon = () => ({ featured, partners, certs, brandPanels, video, featu
 // ---- Các trang trong sitemap ----
 function sanPham() {
   const groups = [...new Set(D.products.map(p => p.group))];
-  return banner('Sản phẩm phân phối', 'BioTechUSA và LunaVita, do Vilavi nhập khẩu và phân phối tại Việt Nam.', '<a class="btn solid" href="xac-thuc.html">Xác thực sản phẩm chính hãng</a>', artProducts())
+  return banner('Sản phẩm phân phối', `${D.texts.brandLine}, do Vilavi nhập khẩu và phân phối tại Việt Nam.`, '<a class="btn solid" href="xac-thuc.html">Xác thực sản phẩm chính hãng</a>', artProducts())
     + section(head('Thương hiệu', '', 'thuong-hieu') + brandPanels())
     + section(head('Danh mục sản phẩm', 'Chọn thương hiệu hoặc nhóm sản phẩm.', 'danh-muc') + `
       <div class="filters" role="group" aria-label="Lọc sản phẩm"><button type="button" class="on" data-filter="all">Tất cả</button>${D.brands.map(b => `<button type="button" data-filter="${b.id}">${b.name}</button>`).join('')}${groups.map(g => `<button type="button" data-filter="${esc(g)}">${g}</button>`).join('')}</div>
@@ -118,7 +124,7 @@ const xacThuc = () => banner('Xác thực chính hãng', 'Kiểm tra sản phẩ
   + section(head('Nhập khẩu và công bố sản phẩm', 'Đăng tải theo từng sản phẩm.', 'nhap-khau') + slots(['Hồ sơ nhập khẩu', 'Bản tự công bố', 'Giấy đăng ký công bố', 'Mẫu nhãn phụ']) + '<p class="after"><a class="btn line" href="diem-ban.html">Xem hệ thống điểm bán</a></p>');
 
 const dangKy = () => banner('Đăng ký đại lý và báo giá', 'Chọn việc bạn cần: nhận báo giá, đăng ký làm đại lý hoặc nhắn cho Vilavi.', '<a class="btn solid" href="#bao-gia">Yêu cầu báo giá</a><a class="btn line" href="#dai-ly">Đăng ký đại lý</a>', artBenefits())
-  + section(head('Sản phẩm chủ lực', 'BioTechUSA và LunaVita.') + featured())
+  + section(head('Sản phẩm chủ lực', 'Một số sản phẩm tiêu biểu trong danh mục.') + featured())
   + section(`<div class="split"><div>${head('Yêu cầu báo giá', 'Cho Vilavi biết sản phẩm và số lượng dự kiến.', 'bao-gia')}</div>${form('bao-gia', input('Họ và tên', 'ten') + input('Số điện thoại', 'dienthoai', 'tel') + input('Email', 'email', 'email') + select('Sản phẩm quan tâm', 'sanpham', D.products.map(p => `${brandName(p.brand)} ${p.name}`)) + input('Số lượng dự kiến', 'soluong', 'number', false) + select('Loại hình', 'loaihinh', D.partnerTypes) + area('Ghi chú', 'ghichu'), 'Gửi yêu cầu báo giá')}</div>`, 'alt')
   + section(`<div class="split"><div>${head('Đăng ký đại lý', 'Thông tin đơn vị muốn trở thành đại lý.', 'dai-ly')}</div>${form('dai-ly', input('Tên đơn vị', 'donvi') + input('Mã số thuế', 'mst', 'text', false) + input('Người liên hệ', 'ten') + input('Số điện thoại', 'dienthoai', 'tel') + input('Tỉnh / thành', 'tinh') + select('Loại hình', 'loaihinh', D.partnerTypes) + input('Địa chỉ kinh doanh', 'diachi', 'text', true, true), 'Gửi đăng ký')}</div>`)
   + section(`<div class="split"><div>${head('Liên hệ', '', 'lien-he')}<dl class="info"><dt>${C.name}</dt><dd>${C.addresses.map(([k, a]) => `${k}: ${a}`).join('<br>')}</dd><dt>Hotline</dt><dd>${or(C.hotline)}</dd><dt>Email</dt><dd>${or(C.email)}</dd></dl></div>${form('lien-he', input('Họ và tên', 'ten') + input('Số điện thoại', 'dienthoai', 'tel') + area('Lời nhắn', 'loinhan'), 'Gửi lời nhắn')}</div>`, 'alt');
@@ -126,7 +132,7 @@ const dangKy = () => banner('Đăng ký đại lý và báo giá', 'Chọn việ
 const diemBan = () => banner('Hệ thống đại lý và điểm bán', 'Mua đúng nơi để nhận đúng hàng.', '<a class="btn solid" href="dang-ky.html#dai-ly">Trở thành điểm bán</a>')
   + section(head('Điểm bán theo khu vực', 'Danh sách được cập nhật khi đối tác đi vào hoạt động.') + slots(['Hà Nội', 'TP. Hồ Chí Minh']));
 
-const thongTin = () => banner('Về Vilavi', `${positioning()} các sản phẩm của BioTechUSA và LunaVita.`)
+const thongTin = () => banner('Về Vilavi', `${positioning()} các sản phẩm của ${D.texts.brandLine}.`)
   + section(head('Doanh nghiệp', 'Vilavi là đơn vị nhập khẩu và phân phối thuộc VMED Group.', 've-vilavi') + slots(['Câu chuyện công ty', 'Năng lực kho vận', 'Đội ngũ']))
   + section(head('Tin tức', 'Sản phẩm mới, hợp tác và kiến thức ngành.', 'tin-tuc') + slots(['Bài viết 1', 'Bài viết 2', 'Bài viết 3']), 'alt')
   + section(head('Điều khoản sử dụng và bảo mật dữ liệu', 'Nội dung do bộ phận pháp chế cung cấp.', 'dieu-khoan') + slots(['Điều khoản sử dụng', 'Chính sách bảo mật']));
@@ -143,7 +149,7 @@ function layout(theme, file, title, body, current) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)} | Vilavi</title>
-<meta name="description" content="Vilavi, nhà nhập khẩu và phân phối tại Việt Nam. Chính hãng, chính ngạch: BioTechUSA và LunaVita.">
+<meta name="description" content="Vilavi, nhà nhập khẩu và phân phối tại Việt Nam. Chính hãng, chính ngạch: ${esc(D.texts.brandLine)}.">
 <link rel="icon" type="image/png" href="${A}/brand/favicon.png"><link rel="apple-touch-icon" href="${A}/brand/favicon.png">
 <meta name="theme-color" content="#0c2c66">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

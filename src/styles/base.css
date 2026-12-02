@@ -80,7 +80,7 @@ p{text-wrap:pretty}
 .filters button{min-height:42px;padding:8px 18px;background:#fff;border:1.5px solid var(--line);cursor:pointer;font:600 14px var(--display)}
 
 .brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.brandpanel{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;min-height:540px;color:#fff}
+.brandpanel{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;min-height:540px;color:#fff;background:#0c2c66}
 .brandtext{padding:36px 36px 20px}
 .brandtext p{margin:14px 0 18px;max-width:420px;opacity:.9}
 .brandpanel .wordtext{font-size:40px;letter-spacing:-.02em;color:#fff}

@@ -25,7 +25,7 @@ module.exports = {
   <div class="wrap swatches" role="group" aria-label="Chọn hương vị">${stage.map((x, i) => `<button type="button" data-pick="${i}" aria-pressed="${!i}" style="--dot:${x.bg}"><i></i><span>${x.flavor}</span></button>`).join('')}</div>
 </div>
 ${h.section(h.video(), 'film-sec')}
-${h.section(h.head('Hai thương hiệu, hai nhịp sống', 'Tập hết mình ban ngày, chăm mình ban tối.') + h.brandPanels())}
+${h.section(h.head(D.texts.brandTitle, D.texts.brandLead) + h.brandPanels())}
 ${h.section(h.head('Sản phẩm chủ lực cho đợt mở bán', 'Dễ thử, dễ trưng bày, dễ giới thiệu.', 'noi-bat') + h.featured() + '<p class="after"><a class="btn solid" href="san-pham.html#danh-muc">Xem tất cả sản phẩm</a></p>', 'candy')}
 ${h.section(h.head('Vì sao chọn Vilavi', 'Bán vui, nhưng giấy tờ phải nghiêm túc.') + h.featureList(D.reasons), 'ink')}
 ${h.section(h.head('Hàng đi từ hãng đến kệ của bạn', 'Sáu chặng, chặng nào cũng rõ.') + h.stepList(D.journey))}
