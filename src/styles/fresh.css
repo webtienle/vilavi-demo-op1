@@ -1,0 +1,79 @@
+/* Trẻ trung: nhiều màu theo hương vị, hình khối tròn, chữ lớn */
+.fresh{--ink:#1c1248;--sky:#1aadff;--coral:#ff6b6b;--grape:#7447f0;--mango:#ffb81f;--lime:#c8ee4a;--mint:#2bd9b9;--page:#fffdfb;--line:#ddd6f5;--field:#f2effd;--focus:#7447f0;--foot:#1c1248;--head-bg:rgba(255,255,255,.92);--display:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif}
+.fresh .site{box-shadow:0 1px 0 var(--line)}
+.fresh #menu .wrap{padding-bottom:10px}
+.fresh #menu a{border-radius:99px;padding:9px 16px}
+.fresh #menu a:hover{background:var(--field)}
+.fresh #menu a[aria-current]{background:var(--ink);color:#fff}
+.fresh h1,.fresh h2,.fresh h3{font-weight:800}
+.fresh .btn{border-radius:99px;padding-inline:28px}
+.fresh .btn:hover{transform:translateY(-2px)}
+.fresh .btn.solid{background:var(--ink);color:#fff}
+.fresh .btn.line{border:2px solid currentColor}
+
+.fresh .flavor{background:var(--bg);color:var(--fg);padding:clamp(34px,5vw,70px) 0 30px;transition:background-color .55s ease,color .55s ease;overflow:hidden}
+.fresh .flavor-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.fresh .positioning{display:inline-block;background:#fff;color:var(--ink);border-radius:99px;padding:9px 20px;font-weight:700;font-size:clamp(14px,1.5vw,17px);margin-bottom:24px}
+.fresh .flavor h1{font-size:clamp(50px,7.6vw,104px);line-height:1.02;text-transform:uppercase;letter-spacing:-.035em;font-stretch:80%}
+.fresh .flavor h1 span{display:block;white-space:nowrap}
+.fresh .flavor h1 span+span{color:#fff;text-shadow:.045em .045em 0 var(--fg)}
+.fresh .flavor-show{position:relative;display:grid;justify-items:center}
+.fresh .halo{position:absolute;width:88%;aspect-ratio:1;top:2%;border-radius:50%;background:rgba(255,255,255,.55)}
+.fresh .flavor-show img{position:relative;width:100%;max-width:520px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(30,10,40,.32))}
+.fresh .flavor-show img.photo{object-fit:cover;border-radius:50%;width:86%;margin:7% 0;filter:none}
+.fresh .flavor-show img.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.7) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+.fresh .flavor-show figcaption{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:10px 20px;font-size:14.5px;text-align:center}
+.fresh .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.fresh .swatches button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 10px;background:rgba(255,255,255,.55);color:var(--ink);border:2px solid transparent;border-radius:99px;cursor:pointer;font-weight:700;font-size:14px}
+.fresh .swatches button[aria-pressed="true"]{background:#fff;border-color:var(--ink)}
+.fresh .swatches i{width:30px;height:30px;border-radius:50%;background:var(--dot);border:2px solid var(--ink)}
+
+.fresh .film-sec{background:var(--ink);color:#fff}
+.fresh .film video{border-radius:30px}
+.fresh .film-toggle{border-radius:99px}
+.fresh .brandpanel{border-radius:36px}
+.fresh .biotechusa.brandpanel{background:linear-gradient(155deg,#0b55d9 0,#1aadff 60%,#2bd9b9 100%)}
+.fresh .lunavita.brandpanel{background:linear-gradient(160deg,#7447f0 0,#e377c2 55%,#ff9f7a 100%)}
+.fresh .sec.candy{background:#fff1d6}
+.fresh .sec.ink{background:var(--ink);color:#fff}
+.fresh .sec.alt{background:#f2effd}
+.fresh .features{gap:16px}
+.fresh .feature{padding:30px;border-radius:30px;background:var(--lime);color:var(--ink);min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.fresh .feature:nth-child(4n+2){background:var(--mango)}
+.fresh .feature:nth-child(4n+3){background:#ff9d9d}
+.fresh .feature:nth-child(4n+4){background:#8fd8ff}
+.fresh .feature p{opacity:.92}
+.fresh .steps li{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:22px 20px;color:var(--ink)}
+.fresh .steps li::before{border-radius:50%;background:var(--mango);border:2px solid var(--ink)}
+.fresh .steps li:nth-child(3n+2)::before{background:var(--mint)}
+.fresh .steps li:nth-child(3n+3)::before{background:var(--coral)}
+.fresh .item{border-radius:30px;background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.fresh .item:hover{transform:translate(-4px,-6px) rotate(-.6deg);box-shadow:8px 10px 0 var(--accent)}
+.fresh .stage{background:color-mix(in srgb,var(--accent) 46%,#fff)}
+.fresh .slot{border-radius:26px;background:#fff;color:var(--ink)}
+.fresh .filters button{border-radius:99px;border:2px solid var(--ink)}
+.fresh .filters button.on{background:var(--ink);color:#fff}
+.fresh .banner{background:linear-gradient(115deg,#7447f0 0,#d95fb6 55%,#ff8c5a 100%);color:#fff}
+.fresh .banner h1{text-shadow:0 3px 0 rgba(28,18,72,.35)}
+.fresh .banner .btn.solid{background:#fff;color:var(--ink)}
+.fresh .coop{background:var(--sky);color:var(--ink)}
+.fresh .coop .form,.fresh .form{border-radius:32px;border:2px solid var(--ink)}
+.fresh .form input,.fresh .form select,.fresh .form textarea{border-radius:14px}
+.fresh .pdp-media{border-radius:36px}
+.fresh .variants button,.fresh .facts div,.fresh .chips li{border-radius:16px}
+.fresh .warn{border-radius:14px}
+.fresh .result{border-radius:18px}
+
+@media(max-width:900px){
+  .fresh .flavor-grid{grid-template-columns:minmax(0,1fr)}
+  .fresh .flavor-show{max-width:440px;width:100%;justify-self:center}
+  .fresh .swatches{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin-top:22px}
+  .fresh .swatches button{flex:none}
+}
+@media(max-width:560px){
+  .fresh .flavor h1{font-size:clamp(36px,12.8vw,72px)}
+  .fresh .film video,.fresh .brandpanel{border-radius:22px}
+  .fresh .item{border-radius:20px}
+  .fresh .feature{min-height:0}
+}

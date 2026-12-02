@@ -1,0 +1,14 @@
+{
+  "name": "vilavi-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website B2B Vilavi: nhập khẩu và phân phối chính hãng chính ngạch",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node serve.js",
+    "compare": "node serve.js --compare"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
