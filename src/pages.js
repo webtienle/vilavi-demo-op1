@@ -1,5 +1,6 @@
 // Khuôn trang dùng chung cho cả hai phong cách.
 const D = require('./data');
+const running = require('./running');
 const { company: C } = D;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -27,7 +28,13 @@ const card = p => `
 
 const head = (title, lead, id = '') => `<header class="sec-head"${id ? ` id="${id}"` : ''}><h2>${title}</h2>${lead ? `<p>${lead}</p>` : ''}</header>`;
 const section = (body, cls = '', id = '') => `<section class="sec ${cls}"${id ? ` id="${id}"` : ''}><div class="wrap">${body}</div></section>`;
-const banner = (title, lead, actions = '', art = '') => `<div class="banner${art ? ' with-art' : ''}"><div class="wrap"><div><h1>${title}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${art}</div></div>`;
+const banner = (title, lead, actions = '', art = '', below = '') => `<div class="banner${art ? ' with-art' : ''}${below ? ' has-run' : ''}"><div class="wrap"><div><h1>${title}</h1><p>${lead}</p>${actions ? `<div class="actions">${actions}</div>` : ''}</div>${art}</div>${below ? `<div class="banner-run">${below}</div>` : ''}</div>`;
+// Dải chữ chạy: hai bản nối tiếp nhau để chạy vòng liên tục.
+const runner = () => {
+  const items = running(D.products, href);
+  const strip = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${items.map(([t, u]) => `<li><a href="${u}" tabindex="-1">${esc(t)}</a></li>`).join('')}</ul>`;
+  return `<div class="runner" aria-label="Danh mục sản phẩm"><div class="runner-track" style="--time:${items.length * 3.2}s">${strip(false)}${strip(true)}</div></div>`;
+};
 // Hình cho banner theo sitemap: sản phẩm hero, quyền lợi đại lý, định vị Vilavi.
 const artProducts = () => `<div class="art-shelf" aria-hidden="true">${['crush-dubai-45', 'iso-dark-1816', 'clear-tropical-400'].map(i => `<img src="${A}/products/${i}.png" alt="">`).join('')}</div>`;
 const artBenefits = () => `<ul class="art-list" aria-label="Quyền lợi đại lý">${D.benefits.map(([t]) => `<li>${t}</li>`).join('')}</ul>`;
@@ -53,7 +60,7 @@ const brandArt = id => {
 
 const brandPanels = () => `<div class="brands">${D.brands.map(b => `
   <a class="brandpanel ${b.id}" href="san-pham.html?hang=${b.id}">
-    <div class="brandtext">${b.id === 'lunavita' ? `<img class="wordmark" src="${A}/brand/lunavita-white.png" alt="LunaVita">` : `<h3 class="wordtext">${b.name}</h3>`}
+    <div class="brandtext">${b.id === 'lunavita' ? `<img class="wordmark" src="${A}/brand/lunavita-white.png" alt="LunaVita">` : b.id === 'biotechusa' ? `<img class="wordmark btu" src="${A}/brand/biotechusa-white.png" alt="BioTechUSA">` : `<h3 class="wordtext">${b.name}</h3>`}
     <p>${b.text}</p><span class="link">Xem sản phẩm ${b.name}</span></div>
     ${brandArt(b.id)}
   </a>`).join('')}</div>`;
@@ -68,12 +75,12 @@ const video = () => `
 const featured = () => `<div class="grid">${D.products.filter(p => p.hero).map(card).join('')}</div>`;
 const partners = () => slots(['Logo đối tác', 'Logo đối tác', 'Logo đối tác', 'Logo đối tác']);
 const certs = () => slots(['Thư ủy quyền BioTechUSA', 'Thư ủy quyền LunaVita', 'Hồ sơ nhập khẩu', 'Bản công bố sản phẩm']);
-const homeCommon = () => ({ featured, partners, certs, brandPanels, video, featureList, head, section, coop, stepList });
+const homeCommon = () => ({ featured, partners, certs, brandPanels, video, featureList, head, section, coop, stepList, runner });
 
 // ---- Các trang trong sitemap ----
-function sanPham() {
+function sanPham(run = '') {
   const groups = [...new Set(D.products.map(p => p.group))];
-  return banner('Sản phẩm phân phối', `${D.texts.brandLine}, do Vilavi nhập khẩu và phân phối tại Việt Nam.`, '<a class="btn solid" href="xac-thuc.html">Xác thực sản phẩm chính hãng</a>', artProducts())
+  return banner('Sản phẩm phân phối', `${D.texts.brandLine}, do Vilavi nhập khẩu và phân phối tại Việt Nam.`, '<a class="btn solid" href="xac-thuc.html">Xác thực sản phẩm chính hãng</a>', artProducts(), run)
     + section(head('Thương hiệu', '', 'thuong-hieu') + brandPanels())
     + section(head('Danh mục sản phẩm', 'Chọn thương hiệu hoặc nhóm sản phẩm.', 'danh-muc') + `
       <div class="filters" role="group" aria-label="Lọc sản phẩm"><button type="button" class="on" data-filter="all">Tất cả</button>${D.brands.map(b => `<button type="button" data-filter="${b.id}">${b.name}</button>`).join('')}${groups.map(g => `<button type="button" data-filter="${esc(g)}">${g}</button>`).join('')}</div>
@@ -100,7 +107,7 @@ function chiTiet(p) {
   const data = p.variants.map(x => ({ flavor: x.flavor, size: x.size, img: x.img ? `${A}/products/${x.img}.png` : '', color: x.color, facts: x.facts, warn: x.warn || '', generic: x.img === 'hydro-generic-454' }));
   return section(`${back}<div class="pdp" data-pdp='${JSON.stringify(data).replace(/'/g, '&#39;')}'>
     <div class="pdp-media" style="--accent:${first.color}"><img class="cut" data-img src="${first.img ? `${A}/products/${first.img}.png` : ''}" alt="${esc(p.name)}"${first.img ? '' : ' hidden'} width="600" height="600"><span class="noimg" data-noimg${first.img ? ' hidden' : ''}>${esc(p.name)}<small>Ảnh đang chờ hãng gửi</small></span><p class="hint" data-hint hidden>Ảnh chung của dòng, chưa ghi vị trên bao bì.</p></div>
-    <div class="pdp-info"><span class="brandname">BioTechUSA</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.short)}</p>
+    <div class="pdp-info"><img class="pdp-logo btu" src="${A}/brand/biotechusa.png" alt="BioTechUSA"><h1>${esc(p.name)}</h1><p class="lead">${esc(p.short)}</p>
       <h2>Chọn vị và quy cách</h2>
       <div class="variants">${p.variants.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${!i}" style="--dot:${x.color}"><b>${esc(x.flavor)}</b><small>${x.size}</small></button>`).join('')}</div>
       <div data-facts-wrap${first.facts.length ? '' : ' hidden'}><h2>${esc(p.serving)}</h2><dl class="facts" data-facts>${first.facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></div>
@@ -195,7 +202,7 @@ function build(theme) {
   const out = {};
   const add = (file, title, body, current = file) => { out[file] = layout(theme, file, title, body, current); };
   add('index.html', positioning(), theme.home(homeCommon(), { D, A, esc, byId, href, positioning: positioning() }));
-  add('san-pham.html', 'Sản phẩm', sanPham());
+  add('san-pham.html', 'Sản phẩm', sanPham(theme.runningText ? runner() : ''));
   D.products.forEach(p => add(`san-pham-${p.id}.html`, p.name, chiTiet(p), 'san-pham.html'));
   add('chinh-sach.html', 'Chính sách đại lý', chinhSach());
   add('xac-thuc.html', 'Xác thực chính hãng', xacThuc());

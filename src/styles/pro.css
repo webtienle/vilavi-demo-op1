@@ -27,6 +27,28 @@
 .pro .hero-shelf .s1{width:56%;left:-2%;bottom:12%}
 .pro .hero-shelf .s2{width:68%;left:23%;bottom:8%;z-index:2}
 .pro .hero-shelf .s3{width:50%;right:-9%;bottom:7%;z-index:3}
+/* Dải chữ chạy trên nền xanh, chấm tròn cyan */
+.pro .banner.has-run{padding-bottom:clamp(22px,3vw,36px)}
+.pro .banner-run{width:min(1200px,100% - 40px);margin:clamp(30px,4vw,52px) auto 0}
+.pro .banner-run .runner{margin:0}
+.pro .runner{margin-bottom:clamp(26px,3.5vw,40px);overflow:hidden;overflow:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.pro .runner-track{display:flex;width:max-content;animation:run var(--time) linear infinite}
+.pro .runner ul{display:flex;list-style:none}
+.pro .runner li{display:flex;align-items:center}
+.pro .runner li::after{content:"";width:10px;height:10px;margin:0 22px;border-radius:50%;background:var(--sky)}
+.pro .runner a{display:block;padding:10px 0;color:#fff;font:400 15px/1.6 var(--body);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.pro .runner a:hover{color:var(--sky)}
+.pro .runner:hover .runner-track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:560px){
+  .pro .runner a{font-size:12.5px;padding:7px 0}
+  .pro .runner li::after{width:7px;height:7px;margin:0 13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pro .runner{overflow-x:auto}
+  .pro .runner ul[aria-hidden]{display:none}
+}
+
 .pro .hero .film{border:1px solid rgba(255,255,255,.2);padding:8px;background:rgba(255,255,255,.06);border-radius:4px 36px 4px 4px}
 .pro .hero .film video{border-radius:2px 30px 2px 2px}
 .pro .hero .film figcaption{margin:8px 6px 0;color:#cfe4ff}

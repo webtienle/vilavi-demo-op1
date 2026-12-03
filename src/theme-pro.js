@@ -1,6 +1,7 @@
 // Phong cách 1: chuyên nghiệp, đáng tin. Điểm nhấn: đường đi của một hộp hàng chính ngạch.
 module.exports = {
   dir: 'chuyen-nghiep', label: 'chuyên nghiệp', css: 'pro',
+  runningText: true, // hiện dải chữ chạy ở banner trang Sản phẩm
   fonts: 'https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
   home(h, { D, A, positioning }) {
     return `
@@ -18,6 +19,7 @@ module.exports = {
       <img class="s3" src="${A}/products/clear-mango-400.png" alt="">
     </div>
   </div>
+  <div class="wrap">${h.runner()}</div>
   <div class="wrap">${h.video()}</div>
 </div>
 ${h.section(h.head('Đường đi của một hộp hàng chính ngạch', 'Chọn từng chặng để xem Vilavi làm gì ở đó.', 'hanh-trinh') + `
