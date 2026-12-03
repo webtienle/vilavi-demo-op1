@@ -52,7 +52,6 @@
 .pro .hero .film{border:1px solid rgba(255,255,255,.2);padding:8px;background:rgba(255,255,255,.06);border-radius:4px 36px 4px 4px}
 .pro .hero .film video{border-radius:2px 30px 2px 2px}
 .pro .hero .film figcaption{margin:8px 6px 0;color:#cfe4ff}
-.pro .hero .film-toggle{right:22px;top:22px}
 
 .pro .sec.alt{background:#fff}
 .pro .sec.journey{background:#fff}
@@ -118,5 +117,4 @@
   .pro .hero h1{font-size:clamp(28px,8.4vw,42px)}
   .pro .hero .film{padding:4px;border-radius:3px 18px 3px 3px}
   .pro .hero .film video{border-radius:2px 15px 2px 2px}
-  .pro .hero .film-toggle{right:10px;top:10px;min-height:32px;padding:4px 10px}
 }
